@@ -1,0 +1,13 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Pebble Media",
+  "url": "https://pebblemedia.in",
+  "description": "Creative growth partner helping brands grow through strategically designed creative, advertising, content, storytelling, and performance marketing.",
+  "email": "hello@pebblemedia.in",
+  "sameAs": [
+    "https://instagram.com/pebblemedia",
+    "https://linkedin.com/company/pebblemedia",
+    "https://youtube.com/@pebblemedia"
+  ]
+}

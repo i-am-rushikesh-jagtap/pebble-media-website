@@ -1,0 +1,3 @@
+# Reel masters exceed GitHub/Vercel limits — host on CDN for full library
+public/reels/*.mov
+public/reels/public/

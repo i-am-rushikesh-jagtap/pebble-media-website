@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Large reel masters — host on CDN/Blob for production
+public/reels/*.mov
