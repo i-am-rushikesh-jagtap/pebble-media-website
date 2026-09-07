@@ -40,5 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Large reel masters — host on CDN/Blob for production
+# Large reel masters (gitignored) — deploy optimized .mp4 only
+public/reels/masters/
 public/reels/*.mov
+public/reels/*.m4v
+public/reels/*.web.tmp.mp4
+public/reels/*.ffmpeg.*.log
+public/reels/public/

@@ -1,3 +1,7 @@
-# Reel masters exceed GitHub/Vercel limits — host on CDN for full library
+# Deploy optimized MP4 + posters only — exclude masters
+public/reels/masters/
 public/reels/*.mov
+public/reels/*.m4v
+public/reels/*.web.tmp.mp4
+public/reels/*.ffmpeg.*.log
 public/reels/public/

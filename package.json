@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "reels:compress": "powershell -ExecutionPolicy Bypass -File scripts/compress-reels.ps1"
   },
   "dependencies": {
     "clsx": "^2.1.1",

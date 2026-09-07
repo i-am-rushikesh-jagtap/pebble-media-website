@@ -22,15 +22,18 @@ export default function CustomCursor() {
     const cursor = cursorRef.current;
     if (!cursor) return;
 
+    let raf = 0;
+
     const onMove = (e: MouseEvent) => {
       target.current = { x: e.clientX, y: e.clientY };
     };
 
     const animate = () => {
-      pos.current.x += (target.current.x - pos.current.x) * 0.15;
-      pos.current.y += (target.current.y - pos.current.y) * 0.15;
+      // Snappy follow — was 0.15 (too laggy)
+      pos.current.x += (target.current.x - pos.current.x) * 0.55;
+      pos.current.y += (target.current.y - pos.current.y) * 0.55;
       cursor.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
-      requestAnimationFrame(animate);
+      raf = requestAnimationFrame(animate);
     };
 
     const onEnter = (e: Event) => {
@@ -48,8 +51,8 @@ export default function CustomCursor() {
       cursor.classList.remove("cursor-active", "cursor-expanded");
     };
 
-    window.addEventListener("mousemove", onMove);
-    requestAnimationFrame(animate);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    raf = requestAnimationFrame(animate);
 
     const interactive = document.querySelectorAll("[data-cursor]");
     interactive.forEach((el) => {
@@ -58,6 +61,7 @@ export default function CustomCursor() {
     });
 
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
       interactive.forEach((el) => {
         el.removeEventListener("mouseenter", onEnter);
@@ -95,11 +99,11 @@ export default function CustomCursor() {
           height: 12px;
           border-radius: 50%;
           background: #ede7cf;
-          transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-            height 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-            top 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-            left 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-            background 0.3s ease;
+          transition: width 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+            height 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+            top 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+            left 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+            background 0.15s ease;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -118,7 +122,7 @@ export default function CustomCursor() {
           letter-spacing: 0.12em;
           color: #171717;
           opacity: 0;
-          transition: opacity 0.25s ease;
+          transition: opacity 0.12s ease;
         }
         .custom-cursor.cursor-expanded .custom-cursor-label {
           opacity: 1;

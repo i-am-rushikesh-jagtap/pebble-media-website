@@ -18,7 +18,7 @@ export default function PebbleLogo({
 }: PebbleLogoProps) {
   const src =
     variant === "light"
-      ? "/logos/pebble-logo-light.svg"
+      ? "/logos/pebble-logo.svg"
       : "/logos/pebble-logo-dark.svg";
   const width = Math.round(height * (1393 / 483));
 

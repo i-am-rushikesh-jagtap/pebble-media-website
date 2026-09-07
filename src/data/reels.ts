@@ -10,10 +10,20 @@ export interface Reel {
   poster?: string;
 }
 
+/**
+ * Optional CDN origin (no trailing slash), e.g. https://media.pebblemedia.in
+ * Set NEXT_PUBLIC_REELS_BASE in .env.local / Vercel env when hosting off-site.
+ */
+const REELS_BASE = (process.env.NEXT_PUBLIC_REELS_BASE ?? "").replace(/\/$/, "");
+
+function reelSrc(file: string) {
+  return REELS_BASE ? `${REELS_BASE}/${file.replace(/^\//, "")}` : file;
+}
+
 export const reels: Reel[] = [
   {
     id: "superyou",
-    src: "/reels/superyou.m4v",
+    src: reelSrc("/reels/superyou.mp4"),
     client: "Superyou",
     category: "D2C / CONTENT",
     projectSlug: "superyou",
@@ -23,7 +33,7 @@ export const reels: Reel[] = [
   },
   {
     id: "go-zero",
-    src: "/reels/go-zero.m4v",
+    src: reelSrc("/reels/go-zero.mp4"),
     client: "GoZero",
     category: "LIFESTYLE / BRAND",
     projectSlug: "gozero",
@@ -33,7 +43,7 @@ export const reels: Reel[] = [
   },
   {
     id: "boldfit",
-    src: "/reels/boldfit.mov",
+    src: reelSrc("/reels/boldfit.mp4"),
     client: "Boldfit",
     category: "FITNESS / D2C",
     featured: true,
@@ -42,7 +52,7 @@ export const reels: Reel[] = [
   },
   {
     id: "two-brothers",
-    src: "/reels/two-brothers.mp4",
+    src: reelSrc("/reels/two-brothers.mp4"),
     client: "Two Brothers",
     category: "FOOD / D2C",
     featured: true,
@@ -51,7 +61,7 @@ export const reels: Reel[] = [
   },
   {
     id: "gudgum",
-    src: "/reels/gudgum.m4v",
+    src: reelSrc("/reels/gudgum.mp4"),
     client: "Gudgum",
     category: "CONSUMER / CONTENT",
     featured: true,
@@ -60,7 +70,7 @@ export const reels: Reel[] = [
   },
   {
     id: "chebel",
-    src: "/reels/chebel.mov",
+    src: reelSrc("/reels/chebel.mp4"),
     client: "Chebel",
     category: "FASHION / CONTENT",
     featured: true,
@@ -69,7 +79,7 @@ export const reels: Reel[] = [
   },
   {
     id: "70-30",
-    src: "/reels/70-30.mov",
+    src: reelSrc("/reels/70-30.mp4"),
     client: "70-30",
     category: "CAMPAIGN / CONTENT",
     featured: false,
@@ -78,7 +88,7 @@ export const reels: Reel[] = [
   },
   {
     id: "not-funny",
-    src: "/reels/not-funny.mov",
+    src: reelSrc("/reels/not-funny.mp4"),
     client: "Not Funny",
     category: "ENTERTAINMENT / CONTENT",
     featured: false,
