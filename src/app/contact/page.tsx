@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import ContactSection from "@/components/sections/ContactSection";
+import ContactPage from "@/components/sections/ContactPage";
+import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Start a conversation with Pebble Media. Let's turn your next idea into something people remember.",
+  description: `Start a conversation with ${siteConfig.name} on WhatsApp or send a quick project brief.`,
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
-export default function ContactPage() {
-  return (
-    <div className="pt-[var(--nav-height)]">
-      <ContactSection />
-    </div>
-  );
+export default function Page() {
+  return <ContactPage />;
 }

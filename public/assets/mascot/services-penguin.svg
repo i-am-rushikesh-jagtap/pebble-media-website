@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Placeholder: services penguin mascot">
+  <rect width="800" height="800" fill="#F5F1E8"/>
+  <rect x="24" y="24" width="752" height="752" rx="36" fill="none" stroke="#FD6732" stroke-width="3" stroke-dasharray="14 10"/>
+  <circle cx="400" cy="400" r="150" fill="#EDE7CF"/>
+  <text x="400" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="4" fill="#FD6732">MASCOT · SERVICES</text>
+  <text x="400" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#111111">Peeking penguin</text>
+  <text x="400" y="680" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#454545">1:1 · edge peek · transparent PNG/WebP</text>
+</svg>

@@ -1,4 +1,4 @@
-import clsx, { ClassValue } from "clsx";
+import clsx, { type ClassValue } from "clsx";
 
 export function cn(...inputs: ClassValue[]) {
   return clsx(inputs);
@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 
 export function isTouchDevice(): boolean {
   if (typeof window === "undefined") return false;
-  return "ontouchstart" in window || navigator.maxTouchPoints > 0;
+  return window.matchMedia("(hover: none), (pointer: coarse)").matches;
 }
 
 export function prefersReducedMotion(): boolean {

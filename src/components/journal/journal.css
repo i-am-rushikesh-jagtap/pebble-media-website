@@ -1,0 +1,829 @@
+/* Journal — homepage section (.pm-journal) and /journal (.pm-jp).
+   Premium editorial: hairlines, generous space, large condensed type and
+   fixed-ratio imagery. No shadows, no heavy cards. Palette and fonts are
+   the existing tokens only. */
+
+/* ======================================================================
+   Containers
+   ====================================================================== */
+
+.pm-journal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--pebble-cream-warm) 0%,
+    color-mix(in srgb, var(--pebble-cream-warm) 86%, var(--pebble-cream)) 100%
+  );
+  color: var(--pebble-black);
+  border-top: 1px solid var(--pebble-border);
+}
+
+/* Option B: ultra-faint editorial guide lines */
+.pm-journal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(17, 17, 17, 0.045) 0 1px,
+    transparent 1px clamp(7rem, 18vw, 15rem)
+  );
+  background-position: center top;
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+}
+
+/* Option B: oversized ghost typographic watermark */
+.pm-journal::after {
+  content: "05";
+  position: absolute;
+  z-index: 0;
+  top: clamp(-1.5rem, -1rem - 1.5vw, -3rem);
+  right: max(1rem, calc((100% - var(--content-wide)) / 2));
+  font-family: var(--font-display);
+  font-size: clamp(11rem, 26vw, 24rem);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: rgba(17, 17, 17, 0.042);
+  user-select: none;
+  pointer-events: none;
+}
+
+.pm-jl-stage,
+.pm-jp-stage {
+  position: relative;
+  z-index: 1;
+  max-width: var(--content-wide);
+  margin-inline: auto;
+  padding-inline: var(--section-x);
+}
+
+.pm-jl-stage {
+  padding-block: clamp(2.75rem, 1.9rem + 3vw, 5rem);
+}
+
+/* /journal sits under the fixed header, on the page cream. */
+.pm-jp {
+  position: relative;
+  overflow-x: clip;
+  background: var(--pebble-cream);
+  color: var(--pebble-black);
+}
+
+.pm-jp-stage {
+  padding-top: calc(var(--nav-height) + clamp(2.25rem, 1.2rem + 4.5vw, 5.5rem));
+  padding-bottom: clamp(3.5rem, 2.2rem + 6vw, 8rem);
+}
+
+.pm-jp-fallback {
+  min-height: 22rem;
+}
+
+/* ======================================================================
+   Intro (eyebrow, headline, lead, divider)
+   ====================================================================== */
+
+.pm-jl-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.8rem, 0.55rem + 0.8vw, 1.1rem);
+  align-items: end;
+  margin-bottom: clamp(1.15rem, 0.8rem + 1.1vw, 1.75rem);
+}
+
+.pm-jl-intro-title {
+  min-width: 0;
+  /* (the intro column is its own sizing container) */
+  /* The headline is sized from its own column so the longest line always
+     fits, whatever sits beside it. */
+  container-type: inline-size;
+}
+
+.pm-jl-eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.6875rem, 0.64rem + 0.16vw, 0.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pebble-muted);
+}
+
+.pm-jl-eyebrow-index {
+  color: var(--pebble-orange-ink);
+  letter-spacing: 0.16em;
+}
+
+.pm-jl-eyebrow-slash {
+  color: var(--pebble-stone);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.pm-jl-headline {
+  margin: 0;
+  font-size: clamp(2.6rem, 13cqi, 4.6rem);
+  line-height: 0.9;
+}
+
+.pm-jl-intro--page .pm-jl-headline {
+  font-size: clamp(2.9rem, 13.5cqi, 8.25rem);
+  line-height: 0.88;
+}
+
+.pm-jl-line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+
+.pm-jl-line-inner {
+  display: block;
+}
+
+.pm-jl-accent {
+  color: var(--pebble-orange-ink);
+}
+
+.pm-jl-lead {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 0.93rem + 0.25vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--pebble-muted);
+}
+
+.pm-jl-rule {
+  position: relative;
+  height: 1px;
+}
+
+.pm-jl-rule-line {
+  position: absolute;
+  inset: 0;
+  background: var(--pebble-border-strong);
+}
+
+.pm-jl-rule-dot {
+  position: absolute;
+  left: 0;
+  top: calc(-0.25rem + 0.5px);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--pebble-orange);
+}
+
+/* Side-by-side only when the headline can still be large beside the lead. */
+@media (min-width: 1024px) {
+  .pm-jl-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .pm-jl-intro--page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  }
+
+  .pm-jl-lead {
+    max-width: none;
+    padding-bottom: 0.3rem;
+  }
+}
+
+.pm-jl-intro-wrap--page .pm-jl-intro {
+  margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+}
+
+/* ======================================================================
+   Imagery: the frame sets a fixed ratio; the cover fills it
+   ====================================================================== */
+
+.pm-jl-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--jl-ar, 4 / 3);
+  border-radius: var(--radius-frame);
+  background: var(--pebble-cream-deep);
+}
+
+.pm-jl-frame-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.pm-jl-img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* ======================================================================
+   Shared text elements
+   ====================================================================== */
+
+.pm-jl-article {
+  position: relative;
+  min-width: 0;
+}
+
+.pm-jl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.7rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pebble-muted);
+}
+
+.pm-jl-meta > * + *::before {
+  content: "/";
+  margin-right: 0.7rem;
+  color: var(--pebble-stone);
+  font-weight: 500;
+}
+
+/* Black text with an orange marker: orange small text would be too faint. */
+.pm-jl-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--pebble-black);
+}
+
+.pm-jl-cat::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--pebble-orange);
+}
+
+.pm-jl-flag {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--pebble-orange-ink);
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.pm-jl-excerpt {
+  margin: 0;
+  max-width: 46ch;
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 0.93rem + 0.25vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--pebble-muted);
+}
+
+.pm-jl-title,
+.pm-jl-feature-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.pm-jl-title {
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.05rem);
+  line-height: 0.98;
+}
+
+.pm-jl-title-link {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(var(--pebble-orange), var(--pebble-orange));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: 0.08em;
+  transition: background-size var(--duration-base) var(--ease-in-out);
+}
+
+/* Stretch the link over the whole article. */
+.pm-jl-title-link::before,
+.pm-jl-read::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.pm-jl-feature-title {
+  font-size: clamp(1.95rem, 1.2rem + 2.6vw, 3.4rem);
+  line-height: 0.95;
+}
+
+.pm-jl-read-row {
+  margin-top: 0.35rem;
+}
+
+.pm-jl-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pebble-black);
+  text-decoration: none;
+}
+
+.pm-jl-read-label {
+  position: relative;
+  padding-block: 0.35rem;
+}
+
+.pm-jl-read-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--pebble-orange);
+  transform: scaleX(0.28);
+  transform-origin: left center;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.pm-jl-read-arrow {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* Keyboard focus shows the same underline as hover. */
+.pm-jl-article:has(:focus-visible) .pm-jl-read-label::after {
+  transform: scaleX(1);
+}
+
+.pm-jl-article:has(:focus-visible) .pm-jl-title-link {
+  background-size: 100% 2px;
+}
+
+/* ======================================================================
+   Feature story
+   ====================================================================== */
+
+.pm-jl-feature {
+  display: grid;
+  gap: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem);
+}
+
+.pm-jl-feature-media {
+  --jl-ar: 5 / 4;
+  min-width: 0;
+}
+
+.pm-jl-feature-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+@media (min-width: 600px) {
+  .pm-jl-feature-media {
+    --jl-ar: 16 / 10;
+  }
+}
+
+/* ======================================================================
+   Compact article (homepage "brief" and archive "card")
+   ====================================================================== */
+
+.pm-jl-card {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.pm-jl-card-media {
+  min-width: 0;
+}
+
+.pm-jl-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+/* ======================================================================
+   Homepage body
+   ====================================================================== */
+
+.pm-jh-body {
+  display: grid;
+  gap: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+  margin-top: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+}
+
+.pm-jh-body--empty {
+  margin-top: clamp(1rem, 0.7rem + 1.2vw, 1.75rem);
+}
+
+.pm-jh-side {
+  display: grid;
+  gap: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+  margin: 0;
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem) 0 0;
+  list-style: none;
+  border-top: 1px solid var(--pebble-border-strong);
+}
+
+.pm-jh-cta {
+  display: flex;
+}
+
+/* Brief: a small thumbnail beside the text keeps the section short on
+   phones; only the very narrowest screens stack. */
+.pm-jl-card--brief .pm-jl-card-media {
+  --jl-ar: 16 / 10;
+}
+
+@media (min-width: 360px) {
+  .pm-jl-card--brief {
+    grid-template-columns: minmax(0, 5.75rem) minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+  }
+
+  .pm-jl-card--brief .pm-jl-card-media {
+    --jl-ar: 4 / 5;
+  }
+}
+
+@media (min-width: 520px) {
+  .pm-jl-card--brief {
+    grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+
+  .pm-jl-card--brief .pm-jl-card-media {
+    --jl-ar: 1 / 1;
+  }
+}
+
+.pm-jl-card--brief .pm-jl-excerpt {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 1024px) {
+  .pm-jh-body > .pm-jl-feature--home {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: end;
+  }
+
+  .pm-jl-feature--home .pm-jl-feature-media {
+    --jl-ar: 16 / 11;
+  }
+
+  .pm-jh-side[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+  }
+}
+
+/* ======================================================================
+   /journal: featured story (asymmetric)
+   ====================================================================== */
+
+.pm-jp-featured {
+  margin-top: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
+  margin-bottom: clamp(3rem, 2rem + 4vw, 6.5rem);
+}
+
+.pm-jl-feature--page .pm-jl-feature-title {
+  font-size: clamp(2.1rem, 1.3rem + 3vw, 4.1rem);
+}
+
+@media (min-width: 1024px) {
+  .pm-jl-feature--page {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    align-items: end;
+  }
+
+  .pm-jl-feature--page .pm-jl-feature-media {
+    --jl-ar: 4 / 3;
+    grid-column: 1 / span 7;
+  }
+
+  .pm-jl-feature--page .pm-jl-feature-body {
+    grid-column: 8 / -1;
+    padding-bottom: 0.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .pm-jl-feature--page .pm-jl-feature-media {
+    grid-column: 1 / span 8;
+  }
+
+  .pm-jl-feature--page .pm-jl-feature-body {
+    grid-column: 9 / -1;
+  }
+}
+
+/* ======================================================================
+   /journal: category filter and archive
+   ====================================================================== */
+
+.pm-jl-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--pebble-border-strong);
+}
+
+.pm-jl-filter {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Mobile: one scrollable row that bleeds to the screen edges. The scroll
+   happens inside the list, so the page itself never overflows. */
+.pm-jl-filter-list {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 calc(var(--section-x) * -1);
+  padding: 0.2rem var(--section-x);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.pm-jl-filter-list::-webkit-scrollbar {
+  display: none;
+}
+
+.pm-jl-filter-list > li {
+  flex: none;
+  scroll-snap-align: start;
+  scroll-margin-inline: var(--section-x);
+}
+
+.pm-jl-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border: 1px solid rgba(17, 17, 17, 0.28);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--pebble-black);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.pm-jl-chip:hover {
+  border-color: var(--pebble-black);
+}
+
+.pm-jl-chip[aria-current="page"] {
+  background: var(--pebble-black);
+  border-color: var(--pebble-black);
+  color: var(--pebble-cream);
+}
+
+.pm-jl-count {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--pebble-muted);
+}
+
+@media (min-width: 768px) {
+  .pm-jl-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .pm-jl-filter-list {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+.pm-jl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  margin: clamp(1.75rem, 1.2rem + 2vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pm-jl-grid > li {
+  min-width: 0;
+}
+
+.pm-jl-card--card .pm-jl-card-media {
+  --jl-ar: 4 / 3;
+}
+
+.pm-jl-card--card .pm-jl-title {
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem);
+}
+
+.pm-jl-card--card {
+  gap: 1.15rem;
+}
+
+@media (min-width: 720px) {
+  .pm-jl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3.5rem);
+    row-gap: clamp(2.75rem, 4vw, 4.5rem);
+  }
+}
+
+/* Desktop: the second column steps down for an editorial rhythm. */
+@media (min-width: 1024px) {
+  .pm-jl-grid > li:nth-child(even) {
+    margin-top: clamp(2.5rem, 5vw, 5rem);
+  }
+}
+
+/* ======================================================================
+   Empty state
+   ====================================================================== */
+
+.pm-jl-empty {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(0.85rem, 0.5rem + 2.4vw, 3rem);
+  padding-block: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+  /* The divider above already closes the intro; only close the bottom. */
+  border-bottom: 1px solid var(--pebble-border-strong);
+}
+
+.pm-jl-empty-mark {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(5.5rem, 3rem + 11vw, 11rem);
+  line-height: 0.74;
+  height: 0.5em;
+  color: var(--pebble-orange-ink);
+  user-select: none;
+}
+
+.pm-jl-empty-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.pm-jl-empty-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+/* Desktop: headline on the left, text and action on the right, like the
+   intro above it. */
+@media (min-width: 1024px) {
+  .pm-jl-empty-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    align-items: end;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .pm-jl-empty--page .pm-jl-empty-copy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  }
+}
+
+.pm-jl-empty-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 1.5rem + 3vw, 4rem);
+  line-height: 0.92;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+}
+
+.pm-jl-empty-text {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 0.93rem + 0.25vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--pebble-muted);
+}
+
+.pm-jl-empty-cta {
+  margin-top: 0.35rem;
+}
+
+.pm-jl-empty--page {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+}
+
+.pm-jl-empty--page .pm-jl-empty-title {
+  font-size: clamp(2.6rem, 1.5rem + 5vw, 6rem);
+}
+
+.pm-jl-empty--page .pm-jl-empty-mark {
+  font-size: clamp(6.5rem, 3rem + 15vw, 17rem);
+}
+
+/* ======================================================================
+   Hover (desktop pointers only, motion allowed)
+   ====================================================================== */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pm-jl-article:hover .pm-jl-img {
+    transform: scale(1.035);
+  }
+
+  .pm-jl-article:hover .pm-jl-read-label::after {
+    transform: scaleX(1);
+  }
+
+  .pm-jl-article:hover .pm-jl-read-arrow {
+    transform: translateX(0.2rem);
+  }
+
+  .pm-jl-article:hover .pm-jl-title-link {
+    background-size: 100% 2px;
+  }
+}
+
+/* Touch / reduced motion: no scale or sliding, but the link stays clear. */
+@media (prefers-reduced-motion: reduce) {
+  .pm-jl-img,
+  .pm-jl-read-arrow {
+    transition: none;
+  }
+}

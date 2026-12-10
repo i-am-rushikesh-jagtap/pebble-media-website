@@ -1,33 +1,45 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/site";
-import { projects } from "@/data/projects";
-import { insights } from "@/data/insights";
+import { getAllPublishedArticles } from "@/lib/journal/articles";
+import { getArticleCanonicalUrl } from "@/lib/journal/seo";
 
+/**
+ * Homepage, the Journal and every PUBLISHED article. Drafts never reach
+ * `getAllPublishedArticles()`, so they cannot appear here.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteConfig.url;
-
-  const staticRoutes = ["", "/work", "/services", "/about", "/insights", "/contact"].map(
-    (path) => ({
-      url: `${base}${path}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: path === "" ? 1 : 0.8,
-    })
+  const articles = getAllPublishedArticles();
+  const newest = articles.reduce(
+    (latest, a) => (a.publishedAt > latest ? a.publishedAt : latest),
+    "",
   );
 
-  const projectRoutes = projects.map((p) => ({
-    url: `${base}/work/${p.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
+  const entries: MetadataRoute.Sitemap = [
+    {
+      url: siteConfig.url,
+      lastModified: newest || "2026-11-01",
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+  ];
 
-  const insightRoutes = insights.map((i) => ({
-    url: `${base}/insights/${i.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  if (articles.length > 0) {
+    entries.push({
+      url: `${siteConfig.url}/journal`,
+      lastModified: newest,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  }
 
-  return [...staticRoutes, ...projectRoutes, ...insightRoutes];
+  for (const article of articles) {
+    entries.push({
+      url: getArticleCanonicalUrl(article.slug),
+      lastModified: article.publishedAt,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  }
+
+  return entries;
 }

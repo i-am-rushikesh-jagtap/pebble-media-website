@@ -1,5 +1,5 @@
 {
-  "name": "29-08-2026",
+  "name": "pebble-media",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,23 +7,29 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "reels:compress": "powershell -ExecutionPolicy Bypass -File scripts/compress-reels.ps1"
+    "typecheck": "tsc --noEmit",
+    "journal:check": "node scripts/run-ts.mjs scripts/journal-check.mts",
+    "journal:test": "node scripts/run-ts.mjs --test tests/journal/journal.test.mts tests/journal/present.test.mts"
   },
   "dependencies": {
+    "@mdx-js/mdx": "^3.1.1",
     "clsx": "^2.1.1",
     "gsap": "^3.15.0",
-    "lenis": "^1.3.26",
-    "next": "16.3.3",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "lucide-react": "^1.66.0",
+    "next": "16.4.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
+    "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
-    "eslint-config-next": "16.3.3",
+    "eslint-config-next": "16.4.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

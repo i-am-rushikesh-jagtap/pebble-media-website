@@ -1,7 +1,16 @@
-# Deploy optimized MP4 + posters only — exclude masters
-public/reels/masters/
-public/reels/*.mov
-public/reels/*.m4v
-public/reels/*.web.tmp.mp4
-public/reels/*.ffmpeg.*.log
-public/reels/public/
+# Local QA / tooling — not needed on Vercel
+qa
+scripts
+agent-transcripts
+AGENTS.md
+*.md
+
+# Keep optimized WebP mascots; skip heavy source PNG duplicates
+public/assets/mascot/*.png
+public/assets/mascot/*.opt.png
+public/assets/mascot/*.svg
+
+# Source maps / caches
+.next
+node_modules
+.git

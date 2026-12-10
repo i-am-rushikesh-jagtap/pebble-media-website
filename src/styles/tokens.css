@@ -1,0 +1,130 @@
+/* Pebble Media V2 — design tokens
+   Palette is the existing brand system. Do not introduce new hues. */
+
+:root {
+  /* Brand colour */
+  --pebble-orange: #fd6732;
+  --pebble-orange-deep: #e55a2b;
+  /* Text-only orange on cream/warm cream — meets WCAG AA (≥4.5:1). */
+  --pebble-orange-ink: #b33d12;
+  --pebble-orange-soft: rgba(253, 103, 50, 0.14);
+  --pebble-orange-glow: rgba(253, 103, 50, 0.28);
+  --pebble-cream: #f5f1e8;
+  --pebble-cream-warm: #ede7cf;
+  --pebble-cream-muted: #efe8d6;
+  --pebble-cream-deep: #e3dcc6;
+  --pebble-black: #111111;
+  --pebble-ink: #191919;
+  --pebble-white: #ffffff;
+  --pebble-stone: #a6a6a0;
+  --pebble-muted: #454545;
+
+  /* Semantic colour */
+  --color-bg: var(--pebble-cream);
+  --color-fg: var(--pebble-black);
+  --color-accent: var(--pebble-orange);
+  --color-on-orange: var(--pebble-white);
+  --color-on-black: var(--pebble-cream);
+  --color-on-cream: var(--pebble-black);
+  --pebble-border: rgba(17, 17, 17, 0.1);
+  --pebble-border-strong: rgba(17, 17, 17, 0.16);
+  --color-border: var(--pebble-border);
+  --color-border-strong: var(--pebble-border-strong);
+  --color-focus: var(--pebble-orange);
+  --pebble-card: rgba(255, 255, 255, 0.55);
+  --color-card: var(--pebble-card);
+  --color-card-alt: var(--pebble-cream-warm);
+
+  /* Typography families are assigned in layout.tsx via next/font */
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Segoe Script", cursive;
+
+  /* Type scale — oversized condensed headlines, tight leading */
+  --text-hero: clamp(3.4rem, 11.5vw, 8.75rem);
+  --text-display: clamp(2.85rem, 8.2vw, 6.5rem);
+  --text-section: clamp(2.6rem, 7vw, 5.4rem);
+  --text-subhead: clamp(1.35rem, 2.5vw, 2.05rem);
+  --text-lead: clamp(1.05rem, 1.6vw, 1.25rem);
+  --text-body: 1.0625rem;
+  --text-nav: 0.875rem;
+  --text-caption: 0.8125rem;
+  --text-hand: clamp(1.35rem, 2.2vw, 1.85rem);
+
+  --leading-display: 0.84;
+  --leading-tight: 0.94;
+  --leading-body: 1.65;
+  --leading-nav: 1;
+  --tracking-display: -0.015em;
+  --tracking-nav: 0.01em;
+  --tracking-hand: 0.01em;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  --nav-height: 4rem;
+  --section-y: clamp(4.25rem, 8vw, 7.25rem);
+  --section-y-sm: clamp(3rem, 6vw, 5rem);
+  --section-x: clamp(1.15rem, 4.2vw, 4.25rem);
+  --content-max: 1280px;
+  --content-wide: 1440px;
+  --hero-copy-max: 38rem;
+
+  /* Radii — soft cards, pill CTAs, slightly organic frames */
+  --pebble-radius-sm: 0.7rem;
+  --pebble-radius-md: 1.15rem;
+  --pebble-radius-lg: 1.65rem;
+  --pebble-radius-xl: 2.4rem;
+  --pebble-radius-card: 1.5rem;
+  --pebble-radius-frame: 0.4rem;
+  --pebble-radius-pill: 999px;
+  --radius-sm: var(--pebble-radius-sm);
+  --radius-md: var(--pebble-radius-md);
+  --radius-lg: var(--pebble-radius-lg);
+  --radius-xl: var(--pebble-radius-xl);
+  --radius-card: var(--pebble-radius-card);
+  --radius-frame: var(--pebble-radius-frame);
+  --radius-pill: var(--pebble-radius-pill);
+
+  /* Motion */
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 700ms;
+  --duration-reveal: 900ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Breakpoints (JS + docs; CSS uses native media queries) */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+
+  --z-header: 40;
+  --z-menu: 50;
+  --z-skip: 80;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-height: 4.35rem;
+    --text-body: 1.125rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-x: clamp(2.25rem, 5vw, 4.5rem);
+  }
+}

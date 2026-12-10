@@ -1,24 +1,31 @@
-import Hero from "@/components/hero/Hero";
-import ReelShowcase from "@/components/portfolio/ReelShowcase";
-import CreateConnectConvert from "@/components/sections/CreateConnectConvert";
-import ServicesExperience from "@/components/sections/ServicesExperience";
-import AboutPhilosophy from "@/components/sections/AboutPhilosophy";
-import ManifestoSection from "@/components/sections/ManifestoSection";
-import ClientLogos from "@/components/sections/ClientLogos";
-import ContactSection from "@/components/sections/ContactSection";
-import HomeScrollTrack from "@/components/home/HomeScrollTrack";
+import Hero from "@/components/sections/Hero";
+import About from "@/components/sections/About";
+import Services from "@/components/sections/Services";
+import SelectedWork from "@/components/sections/SelectedWork";
+import Brands from "@/components/sections/Brands";
+import Journal from "@/components/sections/Journal";
+import Contact from "@/components/sections/Contact";
+import HashScroll from "@/components/layout/HashScroll";
+import { assets } from "@/lib/assets";
 
-export default function HomePage() {
+export default function Home() {
   return (
-    <HomeScrollTrack>
+    <>
+      {/* Critical LCP mascot — discoverable before hydration. */}
+      <link
+        rel="preload"
+        as="image"
+        href={assets.mascot.hero.src}
+        fetchPriority="high"
+      />
+      <HashScroll />
       <Hero />
-      <ReelShowcase featuredOnly />
-      <CreateConnectConvert />
-      <ServicesExperience compact />
-      <AboutPhilosophy />
-      <ManifestoSection />
-      <ClientLogos />
-      <ContactSection compact />
-    </HomeScrollTrack>
+      <About />
+      <Services />
+      <SelectedWork />
+      <Brands />
+      <Journal />
+      <Contact />
+    </>
   );
 }

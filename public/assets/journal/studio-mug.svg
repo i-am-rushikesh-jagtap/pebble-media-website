@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" role="img" aria-label="Placeholder: journal studio photograph">
+  <rect width="1000" height="1250" fill="#EDE7CF"/>
+  <rect x="32" y="32" width="936" height="1186" rx="28" fill="none" stroke="#FD6732" stroke-width="3" stroke-dasharray="16 12"/>
+  <rect x="330" y="430" width="340" height="280" rx="24" fill="#F5F1E8"/>
+  <text x="500" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="#FD6732">JOURNAL &#183; PHOTO</text>
+  <text x="500" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#111111">Studio mug photo</text>
+  <text x="500" y="1040" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#454545">4:5 &#183; editorial photograph &#183; warm desk lighting</text>
+  <text x="500" y="1078" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#454545">Replace /assets/journal/studio-mug.svg</text>
+</svg>

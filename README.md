@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pebble Media V2
 
-## Getting Started
+Creative agency website. Built in controlled phases.
 
-First, run the development server:
+**Phase 1 is complete:** project initialisation, design tokens, global styling and architecture. Homepage sections are not built yet.
+
+## Stack
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS v4
+- GSAP + ScrollTrigger
+- Lucide icons
+
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Phase order
 
-## Learn More
+1. Foundation — tokens, architecture *(current)*
+2. Header, navigation, footer
+3. Hero and mascot
+4. About
+5. Services
+6. Selected Work
+7. Brands
+8. Journal and final CTA
+9. Motion and responsive refinement
+10. Quality assurance
 
-To learn more about Next.js, take a look at the following resources:
+## **Reference URLs**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Deploy: [https://29-08-2026.vercel.app/](https://29-08-2026.vercel.app/)
+- Nav reference: [https://viral-sma.framer.website/](https://viral-sma.framer.website/)
+- [https://www.framer.com/marketplace/templates/viral/](https://www.framer.com/marketplace/templates/viral/)
+- [https://conversion.framer.media/?via=hxmzaehsan](https://conversion.framer.media/?via=hxmzaehsan)
+- [https://rekolet.framer.website/](https://rekolet.framer.website/)
+- [https://td-noise.framer.website/](https://td-noise.framer.website/)
+- [https://shinta.framer.media/](https://shinta.framer.media/)
+- [https://avero.framer.media/](https://avero.framer.media/)
+- [https://nevra.framer.website/](https://nevra.framer.website/)
+- [https://taffy.framer.website/](https://taffy.framer.website/)
+- [https://agenciex.framer.website/](https://agenciex.framer.website/)

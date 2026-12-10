@@ -1,0 +1,232 @@
+.pm-about {
+  /* Padding offset only. The hero seam is now straight, so About no longer overlaps the hero. */
+  --about-underlap: clamp(2.75rem, 3.8vw, 4.5rem);
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow-x: clip;
+  margin-top: 0;
+  background-color: var(--pebble-cream);
+  color: var(--pebble-black);
+}
+
+/* Film-studio watermark: cream-matched art with corner motifs. */
+.pm-about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/assets/about/film-studio-bg.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.pm-about-stage {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+  container-name: about;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "intro"
+    "mascot"
+    "body";
+  align-items: start;
+  row-gap: clamp(0.65rem, 0.4rem + 0.85vw, 1.05rem);
+  column-gap: clamp(1rem, 0.35rem + 1.4vw, 2rem);
+  max-width: var(--content-wide);
+  margin-inline: auto;
+  padding-inline: var(--section-x);
+  padding-top: calc(
+    clamp(1.7rem, 1.1rem + 1.8vw, 3.1rem) + var(--about-underlap)
+  );
+  padding-bottom: clamp(1.55rem, 1rem + 1.6vw, 2.75rem);
+}
+
+/*
+  Stacked / taller viewports still use cover so the cream grain fills
+  the whole section; nudge position to keep film strip + clapper readable.
+*/
+@media (max-width: 899px) {
+  .pm-about::before {
+    background-size: cover;
+    background-position: 58% 42%;
+  }
+}
+
+@media (max-width: 559px) {
+  .pm-about::before {
+    background-position: 62% 38%;
+  }
+}
+
+.pm-about-intro,
+.pm-about-body,
+.pm-about-mascot {
+  min-width: 0;
+}
+
+.pm-about-intro {
+  grid-area: intro;
+  position: relative;
+  z-index: 2;
+  container-type: inline-size;
+  container-name: about-copy;
+}
+
+.pm-about-eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.6875rem, 0.64rem + 0.16vw, 0.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pebble-muted);
+}
+
+.pm-about-eyebrow-index {
+  color: var(--pebble-orange-ink);
+  letter-spacing: 0.16em;
+}
+
+.pm-about-eyebrow-slash {
+  color: var(--pebble-stone);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.pm-about-eyebrow-label {
+  color: var(--pebble-muted);
+}
+
+.pm-about-headline {
+  margin: 0;
+  font-size: clamp(1.7rem, 0.7rem + 5.8cqi, 2.65rem);
+  line-height: 0.95;
+}
+
+.pm-about-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.04em;
+  margin-block: -0.04em;
+}
+
+.pm-about-line-inner {
+  display: block;
+}
+
+.pm-about-accent {
+  color: var(--pebble-orange-ink);
+}
+
+.pm-about-body {
+  grid-area: body;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(0.55rem, 0.4rem + 0.45vw, 0.85rem);
+  max-width: min(34rem, 100%);
+}
+
+.pm-about-philosophy {
+  margin: 0;
+  max-width: 38ch;
+  line-height: 1.45;
+}
+
+.pm-about-agency {
+  margin: 0;
+  max-width: 44ch;
+  line-height: 1.5;
+}
+
+.pm-about-close {
+  margin-top: 0.15rem;
+}
+
+.pm-about-momentum {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 0.95rem + 0.55vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.pm-about-hand {
+  display: block;
+  width: fit-content;
+  margin-top: 0.3rem;
+  color: var(--pebble-orange-ink);
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+
+.pm-about-mascot {
+  grid-area: mascot;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(100%, 20.5rem);
+  margin-inline: auto;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.pm-about-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 1536 / 1024;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  filter: none;
+}
+
+/* Right-align the mascot once leftover space would otherwise look like a hole. */
+@media (min-width: 560px) {
+  .pm-about-mascot {
+    margin-inline: auto 0;
+    justify-content: flex-end;
+  }
+}
+
+/*
+  Two columns when the longest headline line (~20 condensed characters)
+  and a full beanbag can sit side by side without crowding.
+*/
+@media (min-width: 900px) {
+  .pm-about-stage {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+      "intro mascot"
+      "body mascot";
+    align-items: start;
+    row-gap: clamp(0.75rem, 0.45rem + 0.7vw, 1.15rem);
+  }
+
+  .pm-about-headline {
+    font-size: clamp(2.15rem, 0.65rem + 6.4cqi, 3.25rem);
+  }
+
+  .pm-about-mascot {
+    align-self: center;
+    width: min(100%, 26rem);
+    max-width: 100%;
+    margin: 0;
+    justify-content: flex-end;
+  }
+}

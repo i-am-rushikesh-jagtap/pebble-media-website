@@ -1,0 +1,350 @@
+/* Contact — compact editorial closer. No 100vh; height comes from content. */
+
+.pm-contact {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--pebble-black, #111111);
+  color: var(--pebble-cream, #f5f1e8);
+  border-top: 1px solid rgba(245, 241, 232, 0.1);
+}
+
+/* Subtle ambient Pebble-orange glow behind the mascot */
+.pm-contact::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -8%;
+  bottom: -25%;
+  width: clamp(18rem, 42vw, 38rem);
+  height: clamp(18rem, 42vw, 38rem);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(253, 103, 50, 0.22) 0%,
+    rgba(253, 103, 50, 0.06) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+  animation: pm-contact-glow 7s ease-in-out infinite alternate;
+}
+
+/* Crisp warm accent hairline at the top seam */
+.pm-contact::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(253, 103, 50, 0.65) 35%,
+    rgba(253, 103, 50, 0.25) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes pm-contact-glow {
+  from {
+    opacity: 0.7;
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-12px, -10px, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-contact::before {
+    animation: none !important;
+  }
+}
+
+.pm-contact-stage {
+  container-type: inline-size;
+  container-name: contact;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "copy"
+    "mascot";
+  align-items: end;
+  justify-items: stretch;
+  row-gap: clamp(0.4rem, 0.25rem + 0.7vw, 0.7rem);
+  column-gap: clamp(0.75rem, 0.2rem + 1.8vw, 2rem);
+  max-width: var(--content-wide);
+  margin-inline: auto;
+  padding-inline: var(--section-x);
+  padding-top: clamp(1.55rem, 1.05rem + 1.9vw, 2.65rem);
+  padding-bottom: clamp(1.4rem, 0.95rem + 1.7vw, 2.4rem);
+}
+
+.pm-contact-copy,
+.pm-contact-mascot {
+  min-width: 0;
+}
+
+.pm-contact-copy {
+  grid-area: copy;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.4rem, 0.3rem + 0.4vw, 0.65rem);
+  max-width: 36rem;
+}
+
+.pm-contact-eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.6875rem, 0.64rem + 0.16vw, 0.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pebble-muted);
+}
+
+.pm-contact-eyebrow-index {
+  color: var(--pebble-orange, #fd6732);
+  letter-spacing: 0.16em;
+}
+
+.pm-contact-eyebrow-slash {
+  color: rgba(245, 241, 232, 0.35);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.pm-contact-eyebrow-label {
+  color: rgba(245, 241, 232, 0.7);
+}
+
+.pm-contact-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.35rem, 1.15rem + 5.2vw, 4.25rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.pm-contact-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.04em;
+  margin-block: -0.04em;
+}
+
+.pm-contact-line-inner {
+  display: block;
+}
+
+.pm-contact-accent {
+  color: var(--pebble-orange, #fd6732);
+}
+
+.pm-contact-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.4rem, 0.3rem + 0.4vw, 0.65rem);
+  width: 100%;
+}
+
+.pm-contact-lead {
+  margin: 0;
+  max-width: 32ch;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(245, 241, 232, 0.74);
+}
+
+.pm-contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.05rem;
+}
+
+@media (min-width: 480px) {
+  .pm-contact-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 1rem;
+  }
+}
+
+.pm-contact-cta {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--pebble-orange, #fd6732) !important;
+  color: var(--pebble-black, #111111) !important;
+  border-color: var(--pebble-orange, #fd6732) !important;
+}
+
+.pm-contact-cta:hover {
+  background: var(--pebble-cream, #f5f1e8) !important;
+  border-color: var(--pebble-cream, #f5f1e8) !important;
+}
+
+.pm-contact-closing {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.05rem, 0.95rem + 0.55vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--pebble-orange-ink);
+  transform: rotate(-2.5deg);
+  transform-origin: left center;
+}
+
+.pm-contact-mascot {
+  grid-area: mascot;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  pointer-events: none;
+}
+
+.pm-contact-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 24rem);
+  max-height: clamp(13.5rem, 40vh, 19.5rem);
+  aspect-ratio: 1024 / 682;
+  object-fit: contain;
+  object-position: center bottom;
+  /*
+    Artwork already fills the PNG bottom (0px pad). Translate into the stage
+    bottom padding so the character meets the section edge, then a hair past
+    it — overflow:clip creates the intentional emerge crop.
+    Rem-only translate avoids %/auto-height circularity.
+  */
+  transform: translateY(calc(clamp(1.4rem, 0.95rem + 1.7vw, 2.4rem) + 0.75rem));
+  transform-origin: center bottom;
+  user-select: none;
+}
+
+/* Short phones: keep the closer tight and the CTA reachable. */
+@media (max-width: 389px) {
+  .pm-contact-stage {
+    row-gap: 0.4rem;
+    padding-top: 1.4rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .pm-contact-headline {
+    font-size: clamp(2.15rem, 12.5vw, 2.55rem);
+  }
+
+  .pm-contact-lead {
+    max-width: 28ch;
+    font-size: 0.9375rem;
+  }
+
+  .pm-contact-image {
+    max-width: min(100%, 18rem);
+    max-height: 14.5rem;
+    transform: translateY(calc(1.25rem + 0.35rem));
+  }
+}
+
+/* Tablet stays stacked so the closer keeps presence without sparse side gaps. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .pm-contact-stage {
+    justify-items: center;
+  }
+
+  .pm-contact-copy {
+    max-width: 34rem;
+    width: 100%;
+  }
+
+  .pm-contact-image {
+    max-width: min(100%, 24rem);
+    max-height: clamp(16rem, 34vh, 21rem);
+  }
+}
+
+@media (min-width: 900px) {
+  .pm-contact-stage {
+    grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+    grid-template-areas: "copy mascot";
+    align-items: end;
+    min-height: 0;
+    padding-top: clamp(2.15rem, 3.4vh, 3.25rem);
+    padding-bottom: clamp(2rem, 3.1vh, 3.05rem);
+  }
+
+  .pm-contact-copy {
+    gap: clamp(0.5rem, 0.35rem + 0.45vw, 0.8rem);
+    padding-block: 0.35rem;
+    align-self: center;
+  }
+
+  .pm-contact-body {
+    gap: clamp(0.45rem, 0.3rem + 0.4vw, 0.7rem);
+  }
+
+  .pm-contact-mascot {
+    justify-content: flex-end;
+    align-self: end;
+    /* Slight inward nudge for balance with the left copy block. */
+    padding-inline-end: clamp(0rem, 1.5vw, 1.25rem);
+  }
+
+  .pm-contact-image {
+    max-width: min(100%, 48rem);
+    max-height: clamp(26rem, 62vh, 32rem);
+    /* Visual +5% without growing the layout box / section height. */
+    transform: translateY(calc(clamp(2rem, 3.1vh, 3.05rem) + 0.85rem))
+      scale(1.05);
+    transform-origin: right bottom;
+  }
+}
+
+@media (min-width: 1280px) {
+  .pm-contact-image {
+    max-width: min(100%, 50rem);
+    max-height: clamp(26.5rem, 60vh, 32.5rem);
+  }
+
+  .pm-contact-mascot {
+    padding-inline-end: clamp(0.25rem, 1.2vw, 1rem);
+  }
+}
+
+/* Short desktop viewports: keep the closer compact but still present. */
+@media (min-width: 900px) and (max-height: 800px) {
+  .pm-contact-stage {
+    padding-top: 2rem;
+    padding-bottom: 1.85rem;
+  }
+
+  .pm-contact-image {
+    max-width: min(100%, 46rem);
+    max-height: clamp(22.5rem, 58vh, 28.5rem);
+    transform: translateY(calc(1.85rem + 0.75rem)) scale(1.05);
+    transform-origin: right bottom;
+  }
+}

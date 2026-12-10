@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-label="Placeholder: hero penguin mascot">
+  <rect width="1200" height="1500" fill="#F5F1E8"/>
+  <rect x="36" y="36" width="1128" height="1428" rx="48" fill="none" stroke="#FD6732" stroke-width="4" stroke-dasharray="18 14"/>
+  <circle cx="600" cy="680" r="240" fill="#EDE7CF"/>
+  <text x="600" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="6" fill="#FD6732">MASCOT · HERO</text>
+  <text x="600" y="670" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#111111">Penguin needed</text>
+  <text x="600" y="1240" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#454545">4:5 · 3D close-up · fluffy · orange beak</text>
+  <text x="600" y="1280" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#454545">Replace /assets/mascot/hero-penguin.svg</text>
+</svg>

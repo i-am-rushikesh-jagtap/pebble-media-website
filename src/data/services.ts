@@ -1,112 +1,98 @@
-export const serviceFlow = [
-  "Creative Strategy",
-  "Content & Social",
-  "Performance Creative",
-  "Video & Production",
-  "Campaigns & OOH",
-  "Experiences",
-];
+import { assets, type SiteAsset } from "@/lib/assets";
 
-export interface ServiceCapability {
-  id: string;
+export type ServiceId =
+  | "performance-video"
+  | "ugc-product"
+  | "creative-testing"
+  | "paid-media"
+  | "optimization";
+
+/** Panel surface for sticky-stacked service cards. */
+export type ServicePanel =
+  | "peach"
+  | "sand"
+  | "cream"
+  | "ink"
+  | "orange";
+
+export type Service = {
+  id: ServiceId;
+  index: string;
   title: string;
-  shortTitle: string;
   description: string;
-  items: string[];
-  image: string;
-}
+  panel: ServicePanel;
+  image?: SiteAsset;
+  /** CSS object-position for art-directed crops. */
+  imagePosition?: string;
+};
 
-export const services: ServiceCapability[] = [
+export const servicesCopy = {
+  index: "02",
+  eyebrow: "What we do",
+  headline: [
+    { text: "Creative that", accent: false },
+    { text: "Drives", accent: true },
+    { text: "Performance.", accent: true },
+  ],
+  lead:
+    "From scroll-stopping creatives to smarter ad campaigns, we help brands turn attention into measurable growth.",
+  cta: {
+    kicker: "Have a campaign in mind?",
+    line: "Let's make it perform.",
+    label: "Start a Project",
+    href: "/#contact",
+  },
+} as const;
+
+export const services: Service[] = [
   {
-    id: "creative-strategy",
-    title: "Creative Strategy",
-    shortTitle: "Creative Strategy",
+    id: "performance-video",
+    index: "01",
+    title: "Performance Video Ads",
     description:
-      "Positioning, concepts, and communication systems that give every campaign a reason to exist.",
-    items: [
-      "Brand positioning",
-      "Creative strategy",
-      "Campaign planning",
-      "Communication strategy",
-      "Concept development",
-      "Creative direction",
-    ],
-    image: "/assets/services/strategy.svg",
+      "High-impact video ads designed to capture attention, communicate value and drive action — built for the feed and the funnel.",
+    panel: "peach",
+    image: assets.services.performanceVideo,
+    imagePosition: "72% center",
   },
   {
-    id: "content-social",
-    title: "Content & Social",
-    shortTitle: "Content & Social",
+    id: "ugc-product",
+    index: "02",
+    title: "UGC & Product Creatives",
     description:
-      "Social storytelling, reels, UGC, and creator-led content that earns attention organically.",
-    items: [
-      "Social media content",
-      "Reels",
-      "Short-form video",
-      "UGC",
-      "Creator-led content",
-      "Social storytelling",
-    ],
-    image: "/assets/services/content.svg",
+      "Authentic, product-focused creatives that make brands more relatable and compelling — native to the platforms that matter.",
+    panel: "sand",
+    image: assets.services.ugcProduct,
+    imagePosition: "78% center",
   },
   {
-    id: "performance-creative",
-    title: "Performance Creative",
-    shortTitle: "Performance Creative",
+    id: "creative-testing",
+    index: "03",
+    title: "Creative Testing",
     description:
-      "Conversion-focused creative built for Meta, Google, LinkedIn, and the platforms where growth happens.",
-    items: [
-      "Meta advertising",
-      "Instagram advertising",
-      "Performance campaigns",
-      "Conversion-focused creatives",
-      "Creative testing",
-    ],
-    image: "/assets/services/performance.svg",
+      "Test different hooks, concepts and formats to discover what resonates — then scale winners with confidence, not guesswork.",
+    panel: "cream",
+    image: assets.services.creativeTesting,
+    imagePosition: "50% 48%",
   },
   {
-    id: "video-production",
-    title: "Video & Production",
-    shortTitle: "Video & Production",
+    id: "paid-media",
+    index: "04",
+    title: "Paid Media Management",
     description:
-      "Brand films, TVCs, product films, and campaign content crafted for impact at every scale.",
-    items: [
-      "Brand films",
-      "Product films",
-      "Commercials",
-      "Video production",
-      "Reels production",
-      "Post-production",
-    ],
-    image: "/assets/services/production.svg",
+      "Meta Ads and Google Ads campaign setup and management focused on leads, sales and conversions — not vanity metrics.",
+    panel: "ink",
+    image: assets.services.paidMedia,
+    imagePosition: "50% 45%",
   },
   {
-    id: "ooh-campaigns",
-    title: "Campaigns & OOH",
-    shortTitle: "Campaigns & OOH",
+    id: "optimization",
+    index: "05",
+    title: "Optimization & Reporting",
     description:
-      "Integrated campaign concepts and outdoor creative designed to make brands impossible to miss.",
-    items: [
-      "OOH campaign design",
-      "Outdoor creative",
-      "Campaign concepts",
-      "Integrated campaigns",
-      "Brand activations",
-    ],
-    image: "/assets/services/campaigns.svg",
-  },
-  {
-    id: "experiences",
-    title: "Experiences",
-    shortTitle: "Experiences",
-    description:
-      "Events, activations, and experiential campaigns that turn audiences into participants.",
-    items: [
-      "Events",
-      "Brand experiences",
-      "Activations",
-      "Experiential campaigns",
-    ],
-    image: "/assets/services/experiences.svg",
+      "Ongoing performance monitoring, campaign improvements and clear reporting to guide decisions every week.",
+    panel: "orange",
+    image: assets.services.optimization,
+    imagePosition: "68% center",
   },
 ];

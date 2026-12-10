@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Placeholder: contact penguin mascot">
+  <rect width="1200" height="900" fill="#111111"/>
+  <rect x="32" y="32" width="1136" height="836" rx="40" fill="none" stroke="#FD6732" stroke-width="3" stroke-dasharray="16 12"/>
+  <ellipse cx="600" cy="480" rx="260" ry="170" fill="#191919"/>
+  <text x="600" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="#FD6732">MASCOT · CONTACT</text>
+  <text x="600" y="480" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#F5F1E8">Desk penguin needed</text>
+  <text x="600" y="760" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#A6A6A0">4:3 · rear three-quarter · laptop · same character</text>
+</svg>

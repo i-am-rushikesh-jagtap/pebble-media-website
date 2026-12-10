@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" role="img" aria-label="Placeholder: about penguin mascot">
+  <rect width="1600" height="1200" fill="#F5F1E8"/>
+  <rect x="36" y="36" width="1528" height="1128" rx="48" fill="none" stroke="#FD6732" stroke-width="4" stroke-dasharray="18 14"/>
+  <ellipse cx="800" cy="640" rx="340" ry="220" fill="#EDE7CF"/>
+  <text x="800" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="6" fill="#FD6732">MASCOT · ABOUT</text>
+  <text x="800" y="640" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#111111">Reclining penguin needed</text>
+  <text x="800" y="980" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#454545">4:3 · orange beanbag · sunglasses · same character</text>
+  <text x="800" y="1020" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#454545">Replace /assets/mascot/about-penguin.svg</text>
+</svg>

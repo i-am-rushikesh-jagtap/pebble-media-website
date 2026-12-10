@@ -1,5 +1,8 @@
+"use client";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { duration, ease } from "@/styles/tokens";
 import { prefersReducedMotion } from "./utils";
 
 let registered = false;
@@ -7,63 +10,63 @@ let registered = false;
 export function registerGsap() {
   if (typeof window === "undefined" || registered) return;
   gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({
+    ease: ease.out,
+    duration: duration.reveal,
+  });
   registered = true;
+
+  const refresh = () => ScrollTrigger.refresh();
+  window.addEventListener("load", refresh, { passive: true });
+  window.addEventListener("resize", refresh, { passive: true });
+  if (document.fonts?.ready) {
+    void document.fonts.ready.then(refresh).catch(() => undefined);
+  }
 }
 
 export function fadeUp(
-  element: Element | Element[] | null,
+  element: gsap.TweenTarget,
   options?: { delay?: number; duration?: number; y?: number }
 ) {
-  if (!element || prefersReducedMotion()) {
-    if (element) gsap.set(element, { opacity: 1, y: 0 });
+  if (!element) return;
+
+  if (prefersReducedMotion()) {
+    gsap.set(element, { opacity: 1, y: 0 });
     return;
   }
 
   gsap.from(element, {
     opacity: 0,
-    y: options?.y ?? 60,
-    duration: options?.duration ?? 1,
+    y: options?.y ?? 40,
+    duration: options?.duration ?? duration.reveal,
     delay: options?.delay ?? 0,
-    ease: "power3.out",
+    ease: ease.out,
   });
 }
 
-export function splitTextReveal(
-  container: HTMLElement | null,
-  selector = "[data-reveal-word]"
+export function revealOnScroll(
+  element: gsap.TweenTarget,
+  trigger: Element,
+  options?: { y?: number; stagger?: number }
 ) {
-  if (!container || prefersReducedMotion()) return;
+  if (!element) return;
 
-  const words = container.querySelectorAll(selector);
-  gsap.from(words, {
+  if (prefersReducedMotion()) {
+    gsap.set(element, { opacity: 1, y: 0, clearProps: "transform" });
+    return;
+  }
+
+  gsap.from(element, {
     opacity: 0,
-    y: 40,
-    rotateX: -20,
-    stagger: 0.06,
-    duration: 0.8,
-    ease: "power3.out",
+    y: options?.y ?? 36,
+    duration: duration.reveal,
+    stagger: options?.stagger ?? 0.08,
+    ease: ease.out,
     scrollTrigger: {
-      trigger: container,
-      start: "top 75%",
-      toggleActions: "play none none reverse",
+      trigger,
+      start: "top 82%",
+      toggleActions: "play none none none",
     },
-  });
-}
-
-export function pinSection(
-  trigger: Element | null,
-  pin: Element | null,
-  end: string | number = "+=200%"
-) {
-  if (!trigger || !pin || prefersReducedMotion()) return;
-
-  ScrollTrigger.create({
-    trigger,
-    start: "top top",
-    end,
-    pin,
-    pinSpacing: true,
-    anticipatePin: 1,
   });
 }
 
