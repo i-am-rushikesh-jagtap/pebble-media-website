@@ -187,6 +187,63 @@
   margin-inline: auto;
 }
 
+.pm-work-hero-reel-wrap {
+  position: relative;
+}
+
+.pm-work-sound-btn {
+  position: absolute;
+  z-index: 3;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.5rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 241, 232, 0.28);
+  background: rgba(17, 17, 17, 0.76);
+  backdrop-filter: blur(8px);
+  color: var(--pebble-cream, #f5f1e8);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.pm-work-sound-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.pm-work-sound-btn[aria-pressed="true"] {
+  background: var(--pebble-orange, #fd6732);
+  border-color: var(--pebble-orange, #fd6732);
+  color: var(--pebble-black, #111111);
+}
+
+.pm-work-sound-btn:focus-visible {
+  outline: 2px solid var(--pebble-orange);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pm-work-sound-btn:hover {
+    background: var(--pebble-orange, #fd6732);
+    border-color: var(--pebble-orange, #fd6732);
+    color: var(--pebble-black, #111111);
+    transform: scale(1.04);
+  }
+}
+
 @media (min-width: 768px) {
   .pm-work-hero {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -638,12 +695,28 @@
 
 .pm-work-dialog-bar {
   display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.85rem 1rem 1rem;
+  border-top: 1px solid rgba(245, 241, 232, 0.08);
+  background: rgba(17, 17, 17, 0.96);
+}
+
+.pm-work-dialog-bar-top {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.8rem 1rem 0.95rem;
-  border-top: 1px solid rgba(245, 241, 232, 0.08);
-  background: rgba(17, 17, 17, 0.96);
+}
+
+.pm-work-dialog-focus {
+  margin: 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(245, 241, 232, 0.07);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(245, 241, 232, 0.72);
 }
 
 .pm-work-dialog-info {

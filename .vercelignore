@@ -9,6 +9,7 @@ AGENTS.md
 public/assets/mascot/*.png
 public/assets/mascot/*.opt.png
 public/assets/mascot/*.svg
+public/assets/reels/*.m4v
 
 # Source maps / caches
 .next

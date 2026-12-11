@@ -116,7 +116,7 @@ export default function Hero() {
 
           <div className="mt-7 flex items-start gap-3 md:mt-9 md:block">
             <div ref={ctaRef}>
-              <Button href="/#contact" variant="ghost-dark">
+              <Button href="/contact" variant="ghost-dark">
                 {siteConfig.primaryCta}
               </Button>
             </div>

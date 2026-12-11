@@ -13,6 +13,9 @@ export type Project = {
   role: ProjectRole;
   /** Prefer muted preview when near viewport / on hover. */
   previewEager: boolean;
+  /** Short creative breakdown shown inside the reel lightbox. */
+  format: string;
+  focus: string;
 };
 
 /**
@@ -35,6 +38,8 @@ export const projects: Project[] = [
     featured: true,
     role: "feature",
     previewEager: true,
+    format: "9:16 D2C Product Reel",
+    focus: "Fast visual hook & punchy pack-shot pacing built for paid social feeds.",
   },
   {
     slug: "go-zero",
@@ -47,6 +52,8 @@ export const projects: Project[] = [
     featured: true,
     role: "support",
     previewEager: true,
+    format: "9:16 Lifestyle Reel",
+    focus: "Craveable visual storytelling with clean, scroll-stopping texture transitions.",
   },
   {
     slug: "two-brothers",
@@ -59,6 +66,8 @@ export const projects: Project[] = [
     featured: true,
     role: "support",
     previewEager: true,
+    format: "9:16 Brand Story Reel",
+    focus: "Ingredient-first framing and warm editorial pacing for D2C food discovery.",
   },
   {
     slug: "boldfit",
@@ -71,6 +80,8 @@ export const projects: Project[] = [
     featured: true,
     role: "support",
     previewEager: false,
+    format: "9:16 Performance Ad",
+    focus: "High-energy movement cuts designed to hold retention through the first 3 seconds.",
   },
   {
     slug: "chebel",
@@ -83,6 +94,8 @@ export const projects: Project[] = [
     featured: true,
     role: "support",
     previewEager: false,
+    format: "9:16 Editorial Lookbook",
+    focus: "Clean styling and rhythmic motion tailored for vertical fashion feeds.",
   },
   {
     slug: "gudgum",
@@ -95,6 +108,8 @@ export const projects: Project[] = [
     featured: true,
     role: "more",
     previewEager: true,
+    format: "9:16 Social Creative",
+    focus: "Playful, native-to-feed storytelling built for quick brand recall.",
   },
   {
     slug: "70-30",
@@ -107,6 +122,8 @@ export const projects: Project[] = [
     featured: false,
     role: "more",
     previewEager: false,
+    format: "9:16 Campaign Film",
+    focus: "Concept-led narrative arc structured for shareability and watch-through.",
   },
   {
     slug: "not-funny",
@@ -119,6 +136,8 @@ export const projects: Project[] = [
     featured: false,
     role: "more",
     previewEager: false,
+    format: "9:16 Culture & Content",
+    focus: "Sharp comedic timing and tight edit rhythm made for organic social reach.",
   },
 ];
 

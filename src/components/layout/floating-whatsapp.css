@@ -1,0 +1,102 @@
+/* Floating WhatsApp Pill — subtle, on-brand Pebble Ink + Orange */
+
+.pm-wa-float {
+  position: fixed;
+  z-index: 40;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1.15rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 241, 232, 0.18);
+  background: rgba(17, 17, 17, 0.92);
+  backdrop-filter: blur(10px);
+  color: var(--pebble-cream, #f5f1e8);
+  text-decoration: none;
+  box-shadow: 0 14px 34px -10px rgba(17, 17, 17, 0.45);
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.pm-wa-float[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.pm-wa-float-icon {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  background: var(--pebble-orange, #fd6732);
+  color: var(--pebble-black, #111111);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.pm-wa-float-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.pm-wa-float-label {
+  display: none;
+  padding-right: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .pm-wa-float {
+    right: max(1.5rem, env(safe-area-inset-right));
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    padding: 0.35rem 0.5rem 0.35rem 0.35rem;
+  }
+
+  .pm-wa-float-label {
+    display: inline;
+  }
+}
+
+.pm-wa-float:focus-visible {
+  outline: 2px solid var(--pebble-orange, #fd6732);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pm-wa-float:hover {
+    border-color: var(--pebble-orange, #fd6732);
+    background: #111111;
+    transform: translateY(-2px);
+  }
+
+  .pm-wa-float:hover .pm-wa-float-icon {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-wa-float,
+  .pm-wa-float-icon {
+    transition: none;
+  }
+
+  .pm-wa-float:hover,
+  .pm-wa-float:hover .pm-wa-float-icon {
+    transform: none;
+  }
+}

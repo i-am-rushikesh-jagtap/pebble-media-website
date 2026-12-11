@@ -40,7 +40,7 @@ export const servicesCopy = {
     kicker: "Have a campaign in mind?",
     line: "Let's make it perform.",
     label: "Start a Project",
-    href: "/#contact",
+    href: "/contact",
   },
 } as const;
 

@@ -71,6 +71,34 @@ function CloseIcon() {
   );
 }
 
+function SoundIcon({ muted }: { muted: boolean }) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M2.5 6v4h2.6l3.4 2.8V3.2L5.1 6H2.5Z"
+      />
+      {muted ? (
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          d="M11 6l3 4M14 6l-3 4"
+        />
+      ) : (
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          d="M10.8 5.4a3.5 3.5 0 0 1 0 5.2M12.7 3.6a6 6 0 0 1 0 8.8"
+        />
+      )}
+    </svg>
+  );
+}
+
 type ReelProps = {
   project: Project;
   indexLabel?: string;
@@ -174,6 +202,7 @@ export default function SelectedWork() {
   const allReels = [feature, ...support, ...more];
 
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const [featureMuted, setFeatureMuted] = useState(true);
   const [dialogProject, setDialogProject] = useState<Project | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
 
@@ -203,12 +232,14 @@ export default function SelectedWork() {
     const video = videosRef.current.get(target);
     if (video) {
       video.pause();
+      video.muted = true;
       try {
         video.currentTime = 0;
       } catch {
         /* ignore seek errors on unloaded media */
       }
     }
+    setFeatureMuted(true);
     if (activePreviewRef.current === target) {
       activePreviewRef.current = null;
       setActiveSlug(null);
@@ -566,16 +597,45 @@ export default function SelectedWork() {
           </header>
 
           <div className="pm-work-hero-reel" data-work-feature>
-            <ReelFrame
-              project={feature}
-              showCaption={false}
-              priority
-              playing={activeSlug === feature.slug}
-              onOpen={openDialog}
-              registerVideo={registerVideo}
-              onPreviewEnter={onPreviewEnter}
-              onPreviewLeave={onPreviewLeave}
-            />
+            <div className="pm-work-hero-reel-wrap">
+              <ReelFrame
+                project={feature}
+                showCaption={false}
+                priority
+                playing={activeSlug === feature.slug}
+                onOpen={openDialog}
+                registerVideo={registerVideo}
+                onPreviewEnter={onPreviewEnter}
+                onPreviewLeave={onPreviewLeave}
+              />
+              <button
+                type="button"
+                className="pm-work-sound-btn"
+                aria-label={featureMuted ? "Unmute featured reel" : "Mute featured reel"}
+                aria-pressed={!featureMuted}
+                onClick={async () => {
+                  const video = videosRef.current.get(feature.slug);
+                  if (!video) return;
+                  const nextMuted = !featureMuted;
+                  ensureSource(video);
+                  video.muted = nextMuted;
+                  setFeatureMuted(nextMuted);
+                  if (!nextMuted) {
+                    activePreviewRef.current = feature.slug;
+                    try {
+                      await video.play();
+                      setActiveSlug(feature.slug);
+                    } catch {
+                      video.muted = true;
+                      setFeatureMuted(true);
+                    }
+                  }
+                }}
+              >
+                <SoundIcon muted={featureMuted} />
+                <span>{featureMuted ? "Sound" : "Mute"}</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -694,36 +754,43 @@ export default function SelectedWork() {
                 controls
                 playsInline
                 preload="metadata"
+                onEnded={() => stepDialog(1)}
               />
             </div>
 
             <div className="pm-work-dialog-bar">
-              <div className="pm-work-dialog-info">
-                <p className="pm-work-dialog-title">
-                  {dialogProject?.title ?? "Film"}
-                </p>
-                <span className="pm-work-dialog-meta">
-                  {dialogProject?.category}
-                </span>
+              <div className="pm-work-dialog-bar-top">
+                <div className="pm-work-dialog-info">
+                  <p className="pm-work-dialog-title">
+                    {dialogProject?.title ?? "Film"}
+                  </p>
+                  <span className="pm-work-dialog-meta">
+                    {dialogProject?.category}
+                    {dialogProject?.format ? ` · ${dialogProject.format}` : ""}
+                  </span>
+                </div>
+                <div className="pm-work-dialog-mobile-nav">
+                  <button
+                    type="button"
+                    className="pm-work-dialog-nav-inline"
+                    aria-label="Previous film"
+                    onClick={() => stepDialog(-1)}
+                  >
+                    <ChevronIcon direction="prev" />
+                  </button>
+                  <button
+                    type="button"
+                    className="pm-work-dialog-nav-inline"
+                    aria-label="Next film"
+                    onClick={() => stepDialog(1)}
+                  >
+                    <ChevronIcon direction="next" />
+                  </button>
+                </div>
               </div>
-              <div className="pm-work-dialog-mobile-nav">
-                <button
-                  type="button"
-                  className="pm-work-dialog-nav-inline"
-                  aria-label="Previous film"
-                  onClick={() => stepDialog(-1)}
-                >
-                  <ChevronIcon direction="prev" />
-                </button>
-                <button
-                  type="button"
-                  className="pm-work-dialog-nav-inline"
-                  aria-label="Next film"
-                  onClick={() => stepDialog(1)}
-                >
-                  <ChevronIcon direction="next" />
-                </button>
-              </div>
+              {dialogProject?.focus ? (
+                <p className="pm-work-dialog-focus">{dialogProject.focus}</p>
+              ) : null}
             </div>
           </div>
 

@@ -128,7 +128,7 @@ export function ArticleCta() {
           </p>
         </div>
         <div data-jm-reveal className="pm-ar-cta-action">
-          <Button href="/#contact" variant="solid-orange" className="pm-ar-cta-button">
+          <Button href="/contact" variant="solid-orange" className="pm-ar-cta-button">
             START A PROJECT
           </Button>
         </div>

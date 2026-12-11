@@ -13,5 +13,5 @@ export const primaryNav: NavItem[] = [
 
 export const footerNav: NavItem[] = [
   ...primaryNav,
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
