@@ -4,19 +4,18 @@ export const siteConfig = {
   description:
     "Pebble Media is a creative agency crafting bold ideas and digital experiences — branding, content, social, performance and websites.",
   url: "https://pebblemedia.in",
-  email: "hello@pebblemedia.in",
+  email: "contact@pebbleads.in",
   location: "India",
   whatsapp: {
     /** Business WhatsApp number (digits only, with country code, no +). */
-    number: "919112312548",
-    display: "+91 91123 12548",
+    number: "918055556535",
+    display: "+91 80555 56535",
     defaultMessage:
       "Hi Pebble Media, I'd like to discuss a project for our brand.",
   },
   social: {
-    instagram: "https://instagram.com/pebblemedia",
-    linkedin: "https://linkedin.com/company/pebblemedia",
-    youtube: "https://youtube.com/@pebblemedia",
+    instagram: "https://www.instagram.com/pebblemedia_agency",
+    linkedin: "https://www.linkedin.com/company/pebblemedia/",
   },
   primaryCta: "Start a Project",
   navCta: "Let's Talk",

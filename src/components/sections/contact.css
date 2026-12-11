@@ -209,7 +209,7 @@
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: 0.01em;
-  color: var(--pebble-orange-ink);
+  color: var(--pebble-orange, #fd6732);
   transform: rotate(-2.5deg);
   transform-origin: left center;
 }

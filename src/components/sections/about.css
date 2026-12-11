@@ -124,7 +124,7 @@
 }
 
 .pm-about-accent {
-  color: var(--pebble-orange-ink);
+  color: var(--pebble-orange);
 }
 
 .pm-about-body {
@@ -166,7 +166,7 @@
   display: block;
   width: fit-content;
   margin-top: 0.3rem;
-  color: var(--pebble-orange-ink);
+  color: var(--pebble-orange);
   transform: rotate(-3deg);
   transform-origin: left center;
 }

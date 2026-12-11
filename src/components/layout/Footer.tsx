@@ -1,9 +1,5 @@
 import PebbleWordmark from "@/components/ui/PebbleWordmark";
-import {
-  InstagramIcon,
-  LinkedinIcon,
-  YoutubeIcon,
-} from "@/components/ui/SocialIcons";
+import { InstagramIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 import { footerNav } from "@/data/navigation";
 import { getWhatsAppUrl, siteConfig } from "@/data/site";
 import "./footer.css";
@@ -11,7 +7,6 @@ import "./footer.css";
 const social = [
   { label: "Instagram", href: siteConfig.social.instagram, icon: InstagramIcon },
   { label: "LinkedIn", href: siteConfig.social.linkedin, icon: LinkedinIcon },
-  { label: "YouTube", href: siteConfig.social.youtube, icon: YoutubeIcon },
 ] as const;
 
 export default function Footer() {
