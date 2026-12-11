@@ -198,7 +198,21 @@
   line-height: 0.84;
   letter-spacing: -0.025em;
   text-transform: uppercase;
-  color: rgba(245, 241, 232, 0.06);
+  color: transparent;
+  /* Faint cream base with a slow orange light sweep gliding across the letters. */
+  background-image:
+    linear-gradient(
+      100deg,
+      transparent 38%,
+      rgba(253, 103, 50, 0.42) 50%,
+      transparent 62%
+    ),
+    linear-gradient(rgba(245, 241, 232, 0.07), rgba(245, 241, 232, 0.07));
+  background-size: 260% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: pm-footer-watermark-sweep 6s linear infinite;
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
@@ -206,7 +220,26 @@
 }
 
 .pm-footer-watermark-dot {
-  color: rgba(253, 103, 50, 0.45);
+  color: var(--pebble-orange, #fd6732);
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+
+@keyframes pm-footer-watermark-sweep {
+  from {
+    background-position: 130% 0, 0 0;
+  }
+  to {
+    background-position: -30% 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-footer-watermark {
+    animation: none;
+    background-position: 130% 0, 0 0;
+  }
 }
 
 /* ---------- Bottom bar ---------- */

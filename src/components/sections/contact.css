@@ -189,17 +189,19 @@
   }
 }
 
-.pm-contact-cta {
+.pm-btn.pm-contact-cta {
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background: var(--pebble-orange, #fd6732) !important;
-  color: var(--pebble-black, #111111) !important;
-  border-color: var(--pebble-orange, #fd6732) !important;
+  background: var(--pebble-orange, #fd6732);
+  color: var(--pebble-black, #111111);
+  border: 1.5px solid var(--pebble-orange, #fd6732);
+  --pm-btn-fill: var(--pebble-black, #111111);
 }
 
-.pm-contact-cta:hover {
-  background: var(--pebble-cream, #f5f1e8) !important;
-  border-color: var(--pebble-cream, #f5f1e8) !important;
+.pm-btn.pm-contact-cta:hover,
+.pm-btn.pm-contact-cta:focus-visible {
+  color: var(--pebble-cream, #f5f1e8);
+  border-color: var(--pebble-orange, #fd6732);
 }
 
 .pm-contact-closing {

@@ -10,16 +10,17 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useMagnetic } from "@/hooks/useMagnetic";
 import { cn } from "@/lib/utils";
+import "./button.css";
 
 const variants = {
   "solid-dark":
-    "bg-black text-cream hover:bg-ink",
+    "pm-btn--solid-dark bg-black text-cream",
   "solid-orange":
-    "bg-orange text-black hover:bg-orange-deep",
+    "pm-btn--solid-orange bg-orange text-black",
   "ghost-light":
-    "bg-transparent text-white border border-white/80 hover:bg-white hover:text-orange-ink",
+    "pm-btn--ghost-light bg-transparent text-white border border-white/80",
   "ghost-dark":
-    "bg-transparent text-black border border-black/80 hover:bg-black hover:text-cream",
+    "pm-btn--ghost-dark bg-transparent text-black border border-black/80",
 } as const;
 
 type Variant = keyof typeof variants;
@@ -52,7 +53,7 @@ const sizes = {
 } as const;
 
 const baseClass =
-  "inline-flex items-center justify-center gap-2 rounded-pill font-semibold tracking-tight transition-[background-color,color,border-color] duration-[var(--duration-base)] ease-[var(--ease-out)] touch-target will-change-transform";
+  "pm-btn inline-flex items-center justify-center gap-2 rounded-pill font-semibold tracking-tight touch-target will-change-transform";
 
 export default function Button(props: ButtonProps) {
   const {

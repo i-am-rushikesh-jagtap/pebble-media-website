@@ -12,5 +12,5 @@ export const aboutCopy = {
   noFluff:
     "No campaigns just for the sake of looking busy. Just smart ideas that do their job.",
   closing: "We don't just create campaigns. We create momentum.",
-  started: "That’s Pebble",
+  started: "That’s Pebble <3",
 } as const;

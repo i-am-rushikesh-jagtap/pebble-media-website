@@ -1,0 +1,91 @@
+/* Liquid fill wipe + tactile press for shared Button component. */
+
+.pm-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 0.4s var(--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)),
+    border-color 0.4s var(--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)),
+    transform 0.15s ease;
+}
+
+.pm-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--pm-btn-fill, var(--pebble-orange));
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  transform: translateY(102%);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-radius 0.55s ease;
+  pointer-events: none;
+}
+
+.pm-btn:focus-visible::before {
+  transform: translateY(0);
+  border-radius: 0;
+}
+
+@media (hover: hover) {
+  .pm-btn:hover::before {
+    transform: translateY(0);
+    border-radius: 0;
+  }
+}
+
+.pm-btn:active {
+  transform: scale(0.97);
+}
+
+/* Variant fill colors */
+.pm-btn--solid-dark {
+  --pm-btn-fill: var(--pebble-orange);
+}
+
+.pm-btn--solid-dark:hover,
+.pm-btn--solid-dark:focus-visible {
+  color: var(--pebble-black);
+}
+
+.pm-btn--solid-orange {
+  --pm-btn-fill: var(--pebble-cream);
+}
+
+.pm-btn--solid-orange:hover,
+.pm-btn--solid-orange:focus-visible {
+  color: var(--pebble-black);
+}
+
+.pm-btn--ghost-dark {
+  --pm-btn-fill: var(--pebble-black);
+}
+
+.pm-btn--ghost-dark:hover,
+.pm-btn--ghost-dark:focus-visible {
+  color: var(--pebble-cream);
+  border-color: var(--pebble-black);
+}
+
+.pm-btn--ghost-light {
+  --pm-btn-fill: var(--pebble-white);
+}
+
+.pm-btn--ghost-light:hover,
+.pm-btn--ghost-light:focus-visible {
+  color: var(--pebble-orange-ink);
+  border-color: var(--pebble-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-btn,
+  .pm-btn::before {
+    transition: none !important;
+  }
+
+  .pm-btn:active {
+    transform: none;
+  }
+}
