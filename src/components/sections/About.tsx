@@ -176,6 +176,7 @@ export default function About() {
             {aboutCopy.philosophy}
           </p>
           <p className="pm-about-agency t-body text-muted">{aboutCopy.whatWeDo}</p>
+          <p className="pm-about-agency t-body text-muted">{aboutCopy.noFluff}</p>
           <div className="pm-about-close">
             <p className="pm-about-momentum">{aboutCopy.closing}</p>
             <p className="pm-about-hand t-hand">{aboutCopy.started}</p>

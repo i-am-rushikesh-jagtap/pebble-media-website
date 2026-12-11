@@ -2,15 +2,15 @@ export const aboutCopy = {
   index: "01",
   eyebrow: "About",
   headline: [
-    { text: "We're not here", accent: false },
-    { text: "to make more noise.", accent: false },
-    { text: "We're here to", accent: true },
-    { text: "make it matter.", accent: true },
+    // Non-breaking space keeps "BLEND IN." together so it never leaves "IN." alone.
+    { text: "YOUR BRAND ISN’T HERE TO BLEND\u00a0IN.", accent: false },
+    { text: "NEITHER ARE WE.", accent: true },
   ],
-  philosophy:
-    "Great marketing should do more than grab attention — it should spark curiosity, build desire, and move businesses forward.",
+  philosophy: "Good ideas deserve more than likes. They deserve results.",
   whatWeDo:
-    "We're a creative and performance agency: bold ideas, sharp storytelling, influencer power, and ads that help brands grow — from first scroll to final sale.",
+    "We bring creative strategy, performance ads and influencer marketing together to help brands get noticed, get chosen, and grow.",
+  noFluff:
+    "No campaigns just for the sake of looking busy. Just smart ideas that do their job.",
   closing: "We don't just create campaigns. We create momentum.",
-  started: "And we're just getting started.",
+  started: "That’s Pebble",
 } as const;
