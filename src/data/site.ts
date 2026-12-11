@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: "We build brands",
   description:
     "Pebble Media is a creative agency crafting bold ideas and digital experiences — branding, content, social, performance and websites.",
-  url: "https://pebblemedia.in",
+  url: "https://pebbleads.in",
   email: "contact@pebbleads.in",
   location: "India",
   whatsapp: {
