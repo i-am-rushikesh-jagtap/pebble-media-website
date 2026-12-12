@@ -463,12 +463,40 @@
   gap: clamp(1.5rem, 1.2rem + 1vw, 2rem);
 }
 
+/* Mobile-only horizontal snap carousel for supporting reels */
+.pm-work-rail {
+  display: none;
+}
+
 @media (max-width: 539.98px) {
-  .pm-work-grid > .pm-work-item,
-  .pm-work-extra > .pm-work-item {
-    width: 100%;
-    max-width: 23rem;
-    margin-inline: auto;
+  .pm-work-rail {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.15rem;
+    padding: 0.1rem 0.15rem 0.65rem;
+    margin-inline: calc(var(--section-x) * -0.35);
+    padding-inline: calc(var(--section-x) * 0.35 + 0.15rem);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .pm-work-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pm-work-rail-item {
+    flex: 0 0 min(62vw, 16.5rem);
+    width: min(62vw, 16.5rem);
+    max-width: none;
+    margin-inline: 0;
+    scroll-snap-align: start;
+  }
+
+  .pm-work-showcase-count {
+    letter-spacing: 0.01em;
   }
 }
 

@@ -7,6 +7,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
@@ -22,6 +23,22 @@ import { gsap, registerGsap, ScrollTrigger } from "@/lib/animations";
 import { isTouchDevice, prefersReducedMotion } from "@/lib/utils";
 import { duration, ease } from "@/styles/tokens";
 import "./selected-work.css";
+
+const MOBILE_WORK_MQ = "(max-width: 539.98px)";
+
+function subscribeMobileWork(onChange: () => void) {
+  const mq = window.matchMedia(MOBILE_WORK_MQ);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+function getMobileWorkSnapshot() {
+  return window.matchMedia(MOBILE_WORK_MQ).matches;
+}
+
+function getMobileWorkServerSnapshot() {
+  return false;
+}
 
 function PlayIcon() {
   return (
@@ -199,7 +216,13 @@ export default function SelectedWork() {
   const feature = getFeatureProject();
   const support = getSupportProjects();
   const more = getMoreProjects();
-  const allReels = [feature, ...support, ...more];
+  const restProjects = [...support, ...more];
+  const allReels = [feature, ...restProjects];
+  const isMobileWork = useSyncExternalStore(
+    subscribeMobileWork,
+    getMobileWorkSnapshot,
+    getMobileWorkServerSnapshot
+  );
 
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [featureMuted, setFeatureMuted] = useState(true);
@@ -405,7 +428,7 @@ export default function SelectedWork() {
 
     for (const node of nodes) observer.observe(node);
     return () => observer.disconnect();
-  }, [moreOpen, playPreview, stopPreview]);
+  }, [isMobileWork, moreOpen, playPreview, stopPreview]);
 
   useLayoutEffect(() => {
     registerGsap();
@@ -520,14 +543,14 @@ export default function SelectedWork() {
       observer?.disconnect();
       ctx.revert();
     };
-  }, []);
+  }, [isMobileWork]);
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });
     return () => window.cancelAnimationFrame(raf);
-  }, [moreOpen]);
+  }, [isMobileWork, moreOpen]);
 
   useEffect(() => {
     return () => {
@@ -642,68 +665,99 @@ export default function SelectedWork() {
         <div className="pm-work-showcase-head">
           <p className="pm-work-showcase-label">More selected reels</p>
           <span className="pm-work-showcase-count">
-            {support.length + more.length + 1} films · 9:16
+            {isMobileWork
+              ? `${restProjects.length} films · swipe`
+              : `${support.length + more.length + 1} films · 9:16`}
           </span>
         </div>
 
-        <div className="pm-work-grid" role="list">
-          {support.map((project, index) => (
+        {isMobileWork ? (
+          <div className="pm-work-rail" role="list">
+            {restProjects.map((project, index) => (
+              <div
+                key={project.slug}
+                className="pm-work-item pm-work-rail-item"
+                role="listitem"
+                data-work-support
+              >
+                <ReelFrame
+                  project={project}
+                  indexLabel={`0${index + 2}`}
+                  playing={activeSlug === project.slug}
+                  onOpen={openDialog}
+                  registerVideo={registerVideo}
+                  onPreviewEnter={onPreviewEnter}
+                  onPreviewLeave={onPreviewLeave}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div className="pm-work-grid" role="list">
+              {support.map((project, index) => (
+                <div
+                  key={project.slug}
+                  className="pm-work-item"
+                  role="listitem"
+                  data-work-support
+                >
+                  <ReelFrame
+                    project={project}
+                    indexLabel={`0${index + 2}`}
+                    playing={activeSlug === project.slug}
+                    onOpen={openDialog}
+                    registerVideo={registerVideo}
+                    onPreviewEnter={onPreviewEnter}
+                    onPreviewLeave={onPreviewLeave}
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="pm-work-cta-wrap" data-work-cta>
+              <button
+                type="button"
+                className="pm-work-cta"
+                aria-expanded={moreOpen}
+                aria-controls={extraId}
+                onClick={() => setMoreOpen((open) => !open)}
+              >
+                <span>
+                  {moreOpen ? workCopy.moreCollapse : workCopy.moreLabel}
+                </span>
+                <span className="pm-work-cta-orb" aria-hidden="true">
+                  <ArrowIcon />
+                </span>
+              </button>
+            </div>
+
             <div
-              key={project.slug}
-              className="pm-work-item"
-              role="listitem"
-              data-work-support
+              id={extraId}
+              className="pm-work-extra"
+              role="list"
+              hidden={!moreOpen}
             >
-              <ReelFrame
-                project={project}
-                indexLabel={`0${index + 2}`}
-                playing={activeSlug === project.slug}
-                onOpen={openDialog}
-                registerVideo={registerVideo}
-                onPreviewEnter={onPreviewEnter}
-                onPreviewLeave={onPreviewLeave}
-              />
+              {more.map((project, index) => (
+                <div
+                  key={project.slug}
+                  className="pm-work-item"
+                  role="listitem"
+                >
+                  <ReelFrame
+                    project={project}
+                    indexLabel={`0${support.length + index + 2}`}
+                    playing={activeSlug === project.slug}
+                    onOpen={openDialog}
+                    registerVideo={registerVideo}
+                    onPreviewEnter={onPreviewEnter}
+                    onPreviewLeave={onPreviewLeave}
+                  />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-
-        <div className="pm-work-cta-wrap" data-work-cta>
-          <button
-            type="button"
-            className="pm-work-cta"
-            aria-expanded={moreOpen}
-            aria-controls={extraId}
-            onClick={() => setMoreOpen((open) => !open)}
-          >
-            <span>
-              {moreOpen ? workCopy.moreCollapse : workCopy.moreLabel}
-            </span>
-            <span className="pm-work-cta-orb" aria-hidden="true">
-              <ArrowIcon />
-            </span>
-          </button>
-        </div>
-
-        <div
-          id={extraId}
-          className="pm-work-extra"
-          role="list"
-          hidden={!moreOpen}
-        >
-          {more.map((project, index) => (
-            <div key={project.slug} className="pm-work-item" role="listitem">
-              <ReelFrame
-                project={project}
-                indexLabel={`0${support.length + index + 2}`}
-                playing={activeSlug === project.slug}
-                onOpen={openDialog}
-                registerVideo={registerVideo}
-                onPreviewEnter={onPreviewEnter}
-                onPreviewLeave={onPreviewLeave}
-              />
-            </div>
-          ))}
-        </div>
+          </>
+        )}
       </div>
 
       <dialog
